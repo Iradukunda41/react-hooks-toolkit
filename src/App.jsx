@@ -1,40 +1,53 @@
+﻿import { useState } from 'react';
 
-import ToggleDemo from './components/ToggleDemo';
-import DebounceDemo from './components/DebounceDemo';
-import LocalStorageDemo from './components/LocalStorageDemo';
-import WindowSizeDemo from './components/WindowSizeDemo';
-import OnlineStatusDemo from './components/OnlineStatusDemo';
-import KeyPressDemo from './components/KeyPressDemo';
-import ClickOutsideDemo from './components/ClickOutsideDemo';
-import useDocumentTitle from './hooks/useDocumentTitle';
+import RefCounter from './components/RefCounter';
+import FocusInput from './components/FocusInput';
+import ScrollExample from './components/ScrollExample';
+import MeasureBox from './components/MeasureBox';
+import ConfirmDialog from './components/ConfirmDialog';
+import Stopwatch from './components/Stopwatch';
+import RefPropDemo from './components/RefPropDemo';
 
 function App() {
-  useDocumentTitle('Hooks Toolkit');
+  const [showStopwatch, setShowStopwatch] = useState(true);
 
   return (
-    <main className="min-h-screen bg-slate-100 px-4 py-10 text-slate-800">
-      <div className="mx-auto max-w-6xl">
+    <main className="min-h-screen bg-slate-100 px-4 py-8">
+      <div className="mx-auto max-w-4xl">
 
-        <header className="mb-10 text-center">
-          <h1 className="text-3xl font-bold text-teal-700 md:text-4xl">
-            React Hooks Toolkit
+        <header className="mb-8 text-center">
+          <h1 className="text-3xl font-bold text-teal-700">
+            React useRef Lab
           </h1>
 
-          <p className="mt-3 text-slate-600">
-            Learn and practice eight custom React Hooks.
+          <p className="mt-2 text-slate-600">
+            Practice Direct DOM Access with React Hooks
           </p>
         </header>
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-          <ToggleDemo />
-          <DebounceDemo />
-          <LocalStorageDemo />
-          <WindowSizeDemo />
-          <OnlineStatusDemo />
-          <KeyPressDemo />
-          <ClickOutsideDemo />
-        </div>
+        <div className="space-y-6">
+          <RefCounter />
+          <FocusInput />
+          <ScrollExample />
+          <MeasureBox />
+          <ConfirmDialog />
+          <RefPropDemo />
 
+          <section className="rounded-xl bg-white p-6 shadow-sm">
+            <h2 className="mb-4 text-xl font-bold text-teal-700">
+              G. Unmount Testing
+            </h2>
+
+            <button
+              onClick={() => setShowStopwatch(!showStopwatch)}
+              className="mb-4 rounded-lg bg-slate-700 px-4 py-2 text-white"
+            >
+              {showStopwatch ? 'Unmount Stopwatch' : 'Mount Stopwatch'}
+            </button>
+
+            {showStopwatch && <Stopwatch />}
+          </section>
+        </div>
       </div>
     </main>
   );
